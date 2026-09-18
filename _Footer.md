@@ -1,1 +1,0 @@
-### The application helps young children learn Montenegrin language and culture through spoken vocabulary, clear images, short games, repetition, and positive progress rewards. It should feel like a playful journey through Montenegro rather than a textbook or tourism brochure.
