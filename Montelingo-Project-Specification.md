@@ -9,7 +9,7 @@
 
 This document is the shared reference for product decisions, architecture, development rules, security, testing, deployment, and team collaboration\. It is written for developers, designers, content authors, reviewers, operators, and coding agents\.
 
-This GitHub Wiki is the canonical source of truth for project documentation, including architecture rules and Architecture Decision Records\. The repository contains no documentation other than the root `README.md`, which links here; CI rejects any other committed Markdown file\. A pull request that changes behavior, architecture, contracts, or operational procedures must update the relevant Wiki page before it merges and link that page in its description\.
+Repository documentation is the canonical source of truth\. Important changes to behavior, architecture, contracts, or operational procedures must update the relevant documentation in the same pull request\. The GitHub Wiki may mirror or link to repository documentation, but it must not become a conflicting source of rules\.
 
 When this Wiki and implemented code disagree, stop and resolve the inconsistency through a pull request or Architecture Decision Record &#40;ADR&#41;\. Do not silently reinterpret an approved decision\.
 
@@ -135,17 +135,24 @@ Recommended monorepo layout:
 │   └── api/                  # FastAPI modular monolith
 ├── packages/
 │   └── api-client/           # Generated/validated TypeScript API client
+├── docs/                     # Canonical project documentation
+│   ├── adr/                  # Architecture Decision Records
+│   ├── architecture/
+│   ├── development/
+│   ├── operations/
+│   └── product/
 ├── infra/                    # Deployment and infrastructure configuration
 ├── tests/
 │   └── e2e/                  # Cross-application Playwright tests
 ├── .github/
 │   ├── workflows/
 │   └── ISSUE_TEMPLATE/
+├── CONTRIBUTING.md
 ├── README.md
 └── docker-compose.yml
 ```
 
-The final structure may differ only through an approved foundation decision\. Folder names should communicate ownership and dependency direction\. Project documentation \(architecture, ADRs, development, operations, product\) lives in this Wiki, not in the repository\.
+The final structure may differ only through an approved foundation decision\. Folder names should communicate ownership and dependency direction\.
 
 ### 4\.4 Dependency rules
 
@@ -1074,7 +1081,7 @@ Agent output is a proposed change\. Human review and CI are the verification aut
 
 ## 23\. Architecture Decision Records
 
-Create an ADR for decisions that materially affect structure, security, data, deployment, or team conventions\. ADRs are Wiki pages named `ADR-NNNN-Short-Title` and are listed on the [Home](Home#architecture-decision-records) page\.
+Create an ADR for decisions that materially affect structure, security, data, deployment, or team conventions\.
 
 ### ADR template
 
